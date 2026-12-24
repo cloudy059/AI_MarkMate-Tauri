@@ -1,0 +1,217 @@
+/* ============================================================
+   侧边栏主界面补充样式（复用 base.css 设计系统变量）
+   ============================================================ */
+
+.sidebar-root { position: relative; }
+
+/* 阅卷状态卡片：加高以突出当前状态与暂停原因 */
+.status-card { min-height: 96px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+
+/* 拖拽标题栏：draggable 区与按钮分离，按钮不被拖拽区吞掉点击 */
+.titlebar__drag {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: none;
+  user-select: none;
+}
+
+/* 轻提示浮层 */
+.toast {
+  position: absolute;
+  top: 46px;
+  left: 12px;
+  right: 12px;
+  z-index: 60;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-sm);
+  background: var(--primary-soft);
+  border: 1.5px dashed var(--primary);
+  color: var(--primary-hover);
+}
+.toast--success { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.toast--warning { background: var(--warning-soft); border-color: var(--warning); color: var(--warning-text); }
+.toast--error { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+/* 倒计时：不用大字号，仅以颜色区分数字 */
+.countdown-line { color: var(--text-2); font-size: 12px; }
+.countdown-num { color: var(--primary); font-weight: 650; font-size: 13px; }
+
+/* 评分标准套快速切换 */
+.card__head--toggle { cursor: pointer; user-select: none; }
+.setup-links .btn { width: 100%; text-align: center; justify-content: center; }
+
+/* 最近一题·小题得分网格 */
+.sub-score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 4px;
+}
+.sub-score-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1.5px dashed var(--primary);
+  border-radius: 9px;
+  background: var(--primary-soft);
+  font-size: 11px;
+  line-height: 18px;
+}
+.sub-score-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.sub-score-value { flex: none; font-weight: 600; white-space: nowrap; color: var(--primary); }
+.sub-score-arbit { flex: none; padding: 0 3px; border-radius: 3px; background: var(--warning-soft); color: var(--warning); font-size: 10px; }
+
+.last-thumb {
+  display: block;
+  max-width: 100%;
+  max-height: 120px;
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* 分段切换控件（复用 base 的按钮与色彩变量） */
+.segmented { display: flex; gap: 4px; }
+.segmented__item {
+  flex: 1;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--text-2);
+  transition: all .15s;
+}
+.segmented__item:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.segmented__item:disabled { opacity: .5; cursor: not-allowed; }
+.segmented__item--active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 650; }
+
+/* 双评参数行：窄窗口下名称可换行，输入框保持同一行不换行 */
+.wf-double-row { flex-wrap: nowrap; min-width: 0; }
+.wf-double-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.wf-double-input { flex: 1 1 0; width: auto; min-width: 44px; }
+.wf-double-unit { flex: 0 0 auto; white-space: nowrap; }
+
+/* 限批份数标签：比普通 small 更醒目 */
+.planned-label { font-size: 14px; font-weight: 650; white-space: nowrap; color: var(--text); }
+
+/* 答题报告弹窗 */
+.modal-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.42);
+}
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: 84%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.modal__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); flex: none; }
+.modal__head .card__title { flex: 1; }
+.modal__body { flex: 1; min-height: 0; overflow: auto; padding: 14px; }
+.modal__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); flex: none; }
+
+/* ============================================================
+   集成设置视图（同窗口内）
+   ============================================================ */
+.settings-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.settings-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.settings-nav__title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-weight: 650;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; }
+
+/* 暂停原因提示：醒目红色，便于看到「未翻页自动暂停」等说明 */
+.msg--paused {
+  color: var(--danger, #e5484d);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 标题栏主题切换按钮与弹出菜单 */
+.theme-picker { position: relative; -webkit-app-region: no-drag; }
+.theme-popover {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  z-index: 80;
+  width: 238px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.theme-popover__head {
+  padding: 2px 6px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+}
+.theme-option:hover { background: var(--surface-2); }
+.theme-option--active { background: var(--primary-soft); border-color: var(--primary); }
+.theme-option__dots { flex: none; display: inline-flex; align-items: center; }
+.theme-option__dots i {
+  width: 13px; height: 13px; border-radius: 50%;
+  border: 1.5px solid var(--surface);
+  margin-right: -4px;
+}
+.theme-option__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.theme-option__text strong { font-size: 12px; color: var(--text); }
+.theme-option__text small { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.theme-option__check { flex: none; color: var(--primary); font-weight: 700; font-size: 13px; }

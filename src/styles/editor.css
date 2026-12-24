@@ -1,0 +1,247 @@
+/* ============================================================
+   RichTextEditor 组件样式（可视化 / 源码 / 预览三模式）
+   复用 base.css 的设计变量，窗口视图通过 import 引入
+   ============================================================ */
+.rte {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ---------- 通栏工具栏 ---------- */
+.rte-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.rte-tb {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rte-tb:hover:not(:disabled) { background: var(--primary-soft); color: var(--primary); border-color: var(--border-strong); }
+.rte-tb:disabled { opacity: .45; cursor: not-allowed; }
+.rte-tb--b { font-weight: 800; }
+.rte-tb--i { font-style: italic; font-family: Georgia, serif; }
+.rte-tb--s { text-decoration: line-through; }
+.rte-tb--wide { padding: 0 9px; }
+.rte-sep { width: 1px; height: 18px; margin: 0 3px; background: var(--border-strong); }
+.rte-select {
+  height: 26px;
+  width: auto;
+  min-width: 78px;
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--text-2);
+  outline: none;
+}
+.rte-dropdown { position: relative; }
+.rte-dropdown__menu {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  z-index: 30;
+  width: 330px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.rte-dropdown__menu button {
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rte-dropdown__menu button:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.rte-dropdown__menu--shot { width: 340px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rte-dropdown__menu--shot button { height: 30px; padding: 0 6px; }
+.rte-dropdown__menu--shot button:disabled { opacity: .45; cursor: not-allowed; }
+/* 浮层挂载到 body，避免最小窗口下被 .window / .rte 的 overflow:hidden 裁切 */
+.rte-dropdown__menu--floating {
+  position: fixed;
+  top: auto;
+  right: auto;
+  z-index: 9999;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  font-family: var(--font);
+}
+.rte-tb .hand-icon { vertical-align: -1px; }
+.rte-modes { display: inline-flex; gap: 2px; padding: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; }
+.rte-modes button {
+  height: 22px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11px;
+}
+.rte-modes button.is-active { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+
+/* ---------- 编辑区 + 实时预览 ---------- */
+.rte-body { flex: 1; min-height: 0; display: flex; gap: 0; }
+.rte-body--row { flex-direction: row; }
+.rte-body--col { flex-direction: column; }
+.rte-edit-pane { flex: 1 1 55%; min-width: 0; min-height: 0; display: flex; }
+.rte-preview-pane {
+  flex: 1 1 45%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: var(--preview-bg);
+}
+.rte-body--col .rte-preview-pane { border-left: 0; border-top: 1px solid var(--border); }
+.rte-preview-label {
+  flex: none;
+  padding: 5px 10px;
+  font-size: 11px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.rte-preview-pane .md-wrap { flex: 1; min-height: 0; overflow: auto; padding: 10px 12px; }
+.rte-surface, .rte-source, .rte-preview {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  border: 0;
+  outline: none;
+  background: var(--surface);
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.rte-surface:empty::before { content: attr(data-placeholder); color: var(--muted); }
+.rte-surface:focus { box-shadow: inset 0 0 0 2px var(--primary-soft); }
+.rte-source { resize: none; font-family: var(--mono); font-size: 12.5px; }
+.rte-preview { background: var(--preview-bg); }
+.rte-preview .md-wrap { height: 100%; }
+.rte-math { display: inline-block; }
+.rte-math.katex-display, .rte-math .katex-display { display: block; }
+
+/* ---------- 状态栏 ---------- */
+.rte-status {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 11px;
+}
+.rte-notice { margin-left: auto; color: var(--primary); }
+
+/* ---------- 自定义右键菜单 ---------- */
+.rte-ctx {
+  position: fixed;
+  z-index: 200;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.rte-ctx button {
+  text-align: left;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 12px;
+}
+.rte-ctx button:hover:not(:disabled) { background: var(--primary-soft); color: var(--primary); }
+.rte-ctx button:disabled { opacity: .45; }
+.rte-ctx__sep { height: 1px; margin: 3px 4px; background: var(--border); }
+
+/* ---------- 插入对话框 ---------- */
+.rte-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, .32);
+}
+.rte-modal {
+  width: min(560px, 90vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.rte-modal__head, .rte-modal__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.rte-modal__foot { border-bottom: 0; border-top: 1px solid var(--border); justify-content: flex-end; }
+.rte-modal__body { padding: 12px 14px; overflow: auto; }
+.rte-tex { font-family: var(--mono); }
+.rte-quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+.rte-quick-grid .btn { padding: 4px 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rte-formula-preview {
+  margin-top: 10px;
+  padding: 8px 10px;
+  min-height: 52px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- 独立编辑窗口 / 纠错窗口内的布局覆盖 ---------- */
+.rte-window { height: 100%; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.rte-window .rte { flex: 1; }
+.rte-window-header { flex: none; display: flex; align-items: center; gap: 8px; }
+.rte-window-title { font-size: 14px; font-weight: 650; }
+.rte-window-footer { flex: none; display: flex; justify-content: flex-end; gap: 8px; }
+.correction-reason .rte { border-radius: var(--radius-sm); }
+.correction-reason .rte-toolbar { padding: 4px 6px; }
+.correction-reason .rte-surface, .correction-reason .rte-source,
+.correction-reason .rte-preview { padding: 8px 10px; }
+.correction-reason .rte-status { display: none; }

@@ -1,0 +1,146 @@
+/* ============================================================
+   屏幕标记 / 定位框调整 Overlay（全屏透明置顶窗口）
+   ============================================================ */
+.overlay-view, .overlay-view body { background: transparent !important; }
+.overlay-root {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  cursor: crosshair;
+  user-select: none;
+  overflow: hidden;
+}
+
+.hint-bar {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  pointer-events: none;
+  background: var(--window-bg);
+  color: var(--primary-hover);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 10px 18px;
+  border: 2px dashed var(--primary);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  max-width: 84vw;
+  text-align: center;
+}
+.hint-bar .kbd {
+  display: inline-block;
+  padding: 0 6px;
+  margin: 0 2px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* 框外遮罩：四块独立区域围出透明窗口，避免巨型 box-shadow 覆盖框内或渲染异常 */
+.sel-mask {
+  position: fixed;
+  z-index: 40;
+  background: rgba(0, 16, 32, .30);
+  pointer-events: none;
+}
+.sel-box {
+  position: fixed;
+  z-index: 50;
+  border: 2px dashed var(--primary);
+  background: transparent;
+  pointer-events: none;
+}
+.sel-size {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  white-space: nowrap;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.point-ghost {
+  position: fixed;
+  z-index: 50;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px dashed var(--primary);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- 定位框调整 ---------- */
+.adj-box {
+  position: fixed;
+  z-index: 60;
+  border: 2px dashed var(--primary);
+  border-radius: 4px;
+  cursor: move;
+  box-shadow: 0 0 0 100000px rgba(0, 16, 32, .22);
+}
+.adj-label {
+  position: absolute;
+  top: -24px;
+  left: -2px;
+  white-space: nowrap;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 0 8px;
+  border-radius: 4px;
+}
+.adj-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .35);
+  pointer-events: none;
+}
+.adj-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .4);
+  border-radius: 50%;
+}
+.adj-nw { left: -6px; top: -6px; cursor: nwse-resize; }
+.adj-n  { left: 50%; margin-left: -5px; top: -6px; cursor: ns-resize; }
+.adj-ne { right: -6px; top: -6px; cursor: nesw-resize; }
+.adj-e  { right: -6px; top: 50%; margin-top: -5px; cursor: ew-resize; }
+.adj-se { right: -6px; bottom: -6px; cursor: nwse-resize; }
+.adj-s  { left: 50%; margin-left: -5px; bottom: -6px; cursor: ns-resize; }
+.adj-sw { left: -6px; bottom: -6px; cursor: nesw-resize; }
+.adj-w  { left: -6px; top: 50%; margin-top: -5px; cursor: ew-resize; }
+
+.adj-bar {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  gap: 10px;
+}
+.adj-btn {
+  font-size: 14px;
+  padding: 8px 22px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--border-strong);
+  cursor: pointer;
+  color: var(--primary-hover);
+  background: var(--window-bg);
+}
+.adj-btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.adj-btn:hover { filter: brightness(1.1); }

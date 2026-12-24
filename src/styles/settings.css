@@ -1,0 +1,208 @@
+/* ============================================================
+   设置页组件补充样式（复用 base.css 设计系统变量）
+   ============================================================ */
+
+.page-title { margin: 0 0 4px; font-size: 15px; font-weight: 650; }
+.page-desc { color: var(--muted); margin: 0 0 12px; font-size: 12px; line-height: 1.6; }
+
+/* 合并页顶部分段切换：与原项目 Segmented(block) 一致 */
+.section-nav {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 12px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.section-nav .btn {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-2);
+}
+.section-nav .btn:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--surface);
+  color: var(--text);
+}
+.section-nav .btn.btn--primary,
+.section-nav .btn.btn--primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .1);
+  font-weight: 600;
+}
+.section-anchor { scroll-margin-top: 8px; }
+
+/* 服务商 / 局域网节点 / 角色编辑器 */
+.provider-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  background: var(--surface-2);
+}
+/* 服务商行：窄窗口下按钮仍保持同一行，名称过长时省略 */
+.provider-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.provider-row__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.provider-row > .spacer { min-width: 4px; }
+.provider-row .tag,
+.provider-row .btn { flex: none; }
+.provider-row .btn { padding: 3px 7px; }
+.provider-form {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+}
+/* 显示名称窄、接口地址宽（原项目表单纵向布局，窄控制台内保持同行不等宽） */
+.provider-form__head {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.role-editor { margin-top: 8px; }
+
+/* 评分标准套选择：窄窗口下下拉框自动收缩，清空按钮始终同行 */
+.standard-slot-row {
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.standard-slot-select {
+  flex: 1 1 260px;
+  width: 260px;
+  min-width: 0;
+}
+.standard-slot-row .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* 三字段卡片预览：点击打开独立编辑窗口 */
+.std-field-card { margin-top: 10px; }
+.std-field-preview {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  max-height: 200px;
+  overflow: auto;
+  min-height: 62px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.std-field-preview:hover,
+.std-field-preview:focus-visible { border-color: var(--primary); background: var(--primary-soft); outline: none; }
+.std-field-placeholder { color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+/* 标准图片缩略图 */
+.std-img-thumb {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.std-img-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.std-img-thumb .del {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: none;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* 区域截图 / 一键定位预览 */
+.region-shot { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+.locate-preview {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.locate-preview img { display: block; width: 100%; }
+.locate-box {
+  position: absolute;
+  border: 2px solid;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0 3px;
+  background: rgba(255, 255, 255, .72);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.region-card, .sub-card, .preset-card { margin-top: 10px; background: var(--surface-2); }
+
+/* 日志表格 */
+.log-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.log-table th, .log-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 5px 7px;
+  text-align: left;
+  vertical-align: top;
+}
+.log-table th { background: var(--surface-2); color: var(--text-2); font-weight: 600; white-space: nowrap; }
+.log-row { cursor: pointer; }
+.log-row:hover { background: var(--surface-2); }
+.log-detail-row td { background: var(--surface-2); }
+.log-err { color: var(--danger); }
+.log-raw {
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: var(--surface);
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+/* Markdown 预览面板（base.css 的 .md / 兼容 .md-body） */
+.md-preview-pane {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  overflow: auto;
+  min-height: 200px;
+  max-height: 460px;
+}
+.md-body { line-height: 1.7; word-break: break-word; }
+.md-body p { margin: .45em 0; }
+.md-body ul, .md-body ol { padding-left: 1.5em; margin: .4em 0; }
+.md-body h1, .md-body h2, .md-body h3 { margin: .7em 0 .35em; font-weight: 650; }
+.md-body h1 { font-size: 1.4em; }
+.md-body h2 { font-size: 1.25em; }
+.md-body h3 { font-size: 1.1em; }
+.md-body code { background: var(--surface-2); border-radius: 4px; padding: 1px 4px; font-family: var(--mono); }
+.md-body table { border-collapse: collapse; width: 100%; margin: .6em 0; font-size: 12px; }
+.md-body th, .md-body td { border: 1px solid var(--border-strong); padding: 5px 8px; text-align: left; }
+.md-body th { background: var(--surface-2); }
+.md-body img { max-width: 100%; border-radius: 6px; }

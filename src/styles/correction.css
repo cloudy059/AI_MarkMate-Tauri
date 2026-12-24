@@ -1,0 +1,150 @@
+/* ============================================================
+   AI 评分纠错窗口（三步：教师反馈 → AI 分析 → 审核确认）
+   ============================================================ */
+.corr-window { background: var(--bg); }
+.corr-window > .titlebar { background: var(--surface); border-bottom: 2px dashed var(--primary); color: var(--primary); }
+.corr-window > .titlebar .titlebar__title { color: var(--primary); }
+.corr-window > .titlebar .muted { color: var(--text-2) !important; }
+.corr-window > .titlebar .btn { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.corr-window > .titlebar .btn:hover:not(:disabled) { background: var(--primary); color: var(--on-primary); }
+.corr-window > .titlebar .icon-btn { color: var(--primary); }
+.corr-window > .titlebar .icon-btn:hover { background: var(--primary-soft); color: var(--primary); }
+
+.corr-steps {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.corr-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.corr-step.is-active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.corr-step.is-done { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.corr-step__no {
+  width: 17px; height: 17px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface); font-size: 10px; border: 1px solid var(--border-strong);
+}
+.corr-step-sep { flex: 1; height: 1px; background: var(--border); max-width: 36px; }
+
+.corr-body { padding: 12px; }
+.corr-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); gap: 12px; align-items: stretch; }
+.corr-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; height: 100%; }
+.corr-card { padding: 10px 12px; }
+.corr-card .card__head { margin-bottom: 8px; }
+.corr-image-card { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+.corr-img-pane {
+  flex: 1;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: auto;
+  padding: 6px;
+}
+.corr-img-pane img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+
+/* 学生答题识别：固定高度，截图区仍自动占满剩余空间 */
+.corr-answer-card { flex: none; }
+.corr-answer-pane {
+  max-height: 180px;
+  overflow: auto;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.corr-total-row { display: flex; align-items: baseline; gap: 8px; }
+.corr-total { font-size: 22px; font-weight: 700; color: var(--primary); }
+.corr-kv { display: grid; grid-template-columns: 76px 1fr; gap: 4px 8px; font-size: 12px; }
+.corr-kv dt { color: var(--muted); }
+.corr-kv dd { margin: 0; }
+.corr-dual-row { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
+.corr-dual-row > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+/* 各小题得分：固定六列网格 */
+.corr-sub-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.corr-sub-cell {
+  position: relative;
+  padding: 7px 4px;
+  text-align: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.corr-sub-cell strong { display: block; font-size: 14px; color: var(--primary); }
+.corr-sub-cell .arb-badge {
+  position: absolute; top: 2px; right: 2px;
+  font-size: 9px; line-height: 14px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--warning-soft); color: var(--warning);
+}
+
+/* 教师反馈：小题编号与分值框同行，按可用宽度自动排列 */
+.corr-feedback-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; }
+.corr-feedback-item { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.corr-feedback-item .label { flex: 0 0 34px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.corr-feedback-item .corr-input-wrap { flex: 1; min-width: 0; }
+.corr-input-wrap { position: relative; }
+.corr-input-wrap .input { padding-right: 24px; }
+.corr-input-wrap .suffix { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--muted); pointer-events: none; }
+.corr-total-box { display: flex; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-strong); }
+
+.corr-reason-preview {
+  min-height: 210px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.corr-reason-preview:hover,
+.corr-reason-preview:focus-visible { border-color: var(--primary); background: var(--primary-soft); outline: none; }
+.corr-reason-placeholder { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.corr-reason-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.corr-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+
+/* 第二步：流式分析 */
+.corr-analysis { max-height: calc(100vh - 190px); overflow: auto; padding: 4px 6px 12px; }
+.stream-cursor { display: inline-block; width: 8px; height: 15px; margin-left: 2px; vertical-align: text-bottom; background: var(--primary); border-radius: 1px; animation: corr-blink 1s step-start infinite; }
+@keyframes corr-blink { 50% { opacity: 0; } }
+.corr-waiting { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 0; }
+
+/* 第三步：审核建议 */
+.corr-review { display: flex; flex-direction: column; gap: 10px; }
+.corr-section-tabs { display: flex; gap: 4px; margin-bottom: 6px; }
+.corr-section-body { max-height: 190px; overflow: auto; padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.corr-section-body .textarea { min-height: 140px; background: var(--surface); }
+
+@media (max-width: 900px) {
+  .corr-layout { grid-template-columns: 1fr; }
+  .corr-col { height: auto; }
+  .corr-img-pane { min-height: 280px; }
+  .corr-sub-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .corr-feedback-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+}

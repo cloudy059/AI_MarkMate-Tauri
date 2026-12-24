@@ -1,0 +1,17 @@
+/* 独立答题报告窗口 */
+.analysis-window { position: relative; }
+.analysis-window > .titlebar { background: var(--surface); border-bottom: 2px dashed var(--primary); }
+.analysis-window > .titlebar .titlebar__title { color: var(--primary); }
+.analysis-window > .titlebar .icon-btn { color: var(--primary); }
+.analysis-window > .titlebar .icon-btn:hover { background: var(--primary-soft); color: var(--primary); }
+
+.analysis-body { flex: 1; min-height: 0; padding: 14px 18px; }
+.analysis-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
